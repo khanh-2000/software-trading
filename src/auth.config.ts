@@ -20,7 +20,7 @@ export default {
         }
 
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
+          where: { email: String(credentials.email) },
         })
 
         if (!user || !user.password) {
