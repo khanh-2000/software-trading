@@ -4,14 +4,13 @@ import Google from "next-auth/providers/google"
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs"
 import prisma from "@/lib/prisma" 
-import Email from "next-auth/providers/email";
 
 export default {
   providers: [
      Credentials({
       name: "Credentials",
       credentials: {
-        email: { label: "Username", type: "text", placeholder: "yourname" },
+        email: { label: "Email", type: "text", placeholder: "youremail" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
@@ -35,7 +34,6 @@ export default {
         return {
           id: user.id,
           name: user.name,
-          username: user.username,
           email: user.email,
         }
       },
