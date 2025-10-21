@@ -38,8 +38,12 @@ export default {
         }
       },
     }),
-    GitHub,
-    Google,
+    GitHub({
+      allowDangerousEmailAccountLinking: true,
+    }),
+    Google({
+      allowDangerousEmailAccountLinking: true,
+    }),
   ],
 
   pages: {
