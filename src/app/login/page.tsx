@@ -45,7 +45,7 @@ export default function LoginPage() {
             <SigninButton
               icon={<MdEmail size={22} className="text-gray-500" />}
               text="Sign in by your account"
-              onClick={() => router.push("/login/credentials")}
+              onClick={() => router.push("/credentials")}
             />          
           </div>
 

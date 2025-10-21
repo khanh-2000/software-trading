@@ -38,7 +38,7 @@ export default function RegisterPage() {
         }
 
         sessionStorage.setItem("registeredEmail", email)
-        router.push("/login/credentials")
+        router.push("/credentials")
     }
 
     return (
