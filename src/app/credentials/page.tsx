@@ -13,10 +13,11 @@ export default function CredentialsLoginPage() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
-  const storedEmail = sessionStorage?.getItem("registeredEmail")
   const passwordRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
+  const storedEmail = sessionStorage?.getItem("registeredEmail")
+
     if (storedEmail) {
       setEmail(storedEmail)
       sessionStorage?.removeItem("registeredEmail") 
@@ -24,10 +25,12 @@ export default function CredentialsLoginPage() {
   }, [])
 
   useEffect(() => {
+    const storedEmail = sessionStorage?.getItem("registeredEmail")
+
     if (storedEmail && passwordRef.current) {
       passwordRef.current.focus()
     }
-  }, [storedEmail])
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
